@@ -3,7 +3,7 @@
  * @fileoverview Add icon module
  */
 import snippet from 'tui-code-snippet';
-import { fabric } from 'fabric';
+import * as fabric from 'fabric';
 import Component from '@/interface/component';
 import { eventNames as events, rejectMessages, componentNames, fObjectOptions } from '@/consts';
 import { getScenePointer } from '@/helper/fabricCompatHelper';
@@ -131,7 +131,8 @@ class Icon extends Component {
         )
       );
 
-      canvas.add(icon).setActiveObject(icon);
+      canvas.add(icon);
+      canvas.setActiveObject(icon);
 
       resolve(this.graphics.createObjectProperties(icon));
     });

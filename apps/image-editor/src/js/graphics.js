@@ -3,7 +3,7 @@
  * @fileoverview Graphics module
  */
 import snippet from 'tui-code-snippet';
-import { fabric } from 'fabric';
+import * as fabric from 'fabric';
 import ImageLoader from '@/component/imageLoader';
 import Cropper from '@/component/cropper';
 import Flip from '@/component/flip';
@@ -704,7 +704,7 @@ class Graphics {
    * @returns {Object} {left, top}
    */
   getCenter() {
-    return this._canvas.getCenter();
+    return this._canvas.getCenterPoint();
   }
 
   /**
@@ -1085,7 +1085,10 @@ class Graphics {
       crossOrigin: 'Anonymous',
     });
 
-    this.getCanvas().add(obj).setActiveObject(obj);
+    const canvas = this.getCanvas();
+
+    canvas.add(obj);
+    canvas.setActiveObject(obj);
   }
 
   /**

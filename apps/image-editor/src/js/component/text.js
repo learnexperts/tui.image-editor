@@ -3,7 +3,7 @@
  * @fileoverview Text module
  */
 import snippet from 'tui-code-snippet';
-import { fabric } from 'fabric';
+import * as fabric from 'fabric';
 import Component from '@/interface/component';
 import { componentNames, eventNames as events, fObjectOptions } from '@/consts';
 import { getScenePointer } from '@/helper/fabricCompatHelper';

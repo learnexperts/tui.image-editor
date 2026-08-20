@@ -1,4 +1,4 @@
-import { fabric } from 'fabric';
+import * as fabric from 'fabric';
 import Blur from '@/extension/blur';
 import Sharpen from '@/extension/sharpen';
 import Emboss from '@/extension/emboss';
@@ -20,25 +20,24 @@ describe('extension classes', () => {
       (Filter, type, matrix) => {
         const instance = new Filter();
 
-        expect(instance).toBeInstanceOf(fabric.Image.filters.Convolute);
+        expect(instance).toBeInstanceOf(fabric.filters.Convolute);
         expect(instance.type).toBe(type);
         expect(instance.matrix).toEqual(matrix);
       }
     );
 
-    it.each(cases)('%p should keep "type" on the prototype, as fabric expects', (Filter, type) => {
-      expect(Object.prototype.hasOwnProperty.call(Filter.prototype, 'type')).toBe(true);
-      expect(Filter.prototype.type).toBe(type);
+    it.each(cases)('%p should declare "type" statically, as fabric 6+ expects', (Filter, type) => {
+      expect(Filter.type).toBe(type);
     });
 
     it('should inherit applyTo2d from Convolute rather than redefining it', () => {
-      expect(new Blur().applyTo2d).toBe(fabric.Image.filters.Convolute.prototype.applyTo2d);
+      expect(new Blur().applyTo2d).toBe(fabric.filters.Convolute.prototype.applyTo2d);
     });
   });
 
   describe('Mask', () => {
     it('should extend BlendImage', () => {
-      expect(new Mask()).toBeInstanceOf(fabric.Image.filters.BlendImage);
+      expect(new Mask()).toBeInstanceOf(fabric.filters.BlendImage);
     });
 
     it('should be a no-op when no mask image is set', () => {
@@ -54,7 +53,7 @@ describe('extension classes', () => {
     it('should extend BaseFilter and default color/threshold', () => {
       const colorFilter = new ColorFilter();
 
-      expect(colorFilter).toBeInstanceOf(fabric.Image.filters.BaseFilter);
+      expect(colorFilter).toBeInstanceOf(fabric.filters.BaseFilter);
       expect(colorFilter.type).toBe('ColorFilter');
       expect(colorFilter.color).toBe('#FFFFFF');
       expect(colorFilter.threshold).toBe(45);

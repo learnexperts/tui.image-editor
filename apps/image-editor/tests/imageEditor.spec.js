@@ -1,5 +1,5 @@
 import snippet from 'tui-code-snippet';
-import { fabric } from 'fabric';
+import * as fabric from 'fabric';
 import ImageEditor from '@/imageEditor';
 import { eventNames, keyCodes } from '@/consts';
 

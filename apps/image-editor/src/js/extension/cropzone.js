@@ -3,7 +3,7 @@
  * @fileoverview Cropzone extending fabric.Rect
  */
 import snippet from 'tui-code-snippet';
-import { fabric } from 'fabric';
+import * as fabric from 'fabric';
 import { clamp } from '@/util';
 import { eventNames as events, keyCodes } from '@/consts';
 import { getScenePointer } from '@/helper/fabricCompatHelper';
@@ -67,7 +67,6 @@ class Cropzone extends fabric.Rect {
    */
   constructor(canvas, options, extendsOptions) {
     options = snippet.extend(options, extendsOptions);
-    options.type = 'cropzone';
 
     super(options);
     this._addEventHandler();
@@ -576,5 +575,7 @@ class Cropzone extends fabric.Rect {
     }
   }
 }
+
+Cropzone.type = 'cropzone';
 
 export default Cropzone;

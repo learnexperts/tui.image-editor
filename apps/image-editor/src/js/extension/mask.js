@@ -1,16 +1,16 @@
 /**
  * @author NHN. FE Development Team <dl_javascript@nhn.com>
- * @fileoverview Mask extending fabric.Image.filters.Mask
+ * @fileoverview Mask extending fabric.filters.Mask
  */
-import { fabric } from 'fabric';
+import * as fabric from 'fabric';
 
 /**
  * Mask object
  * @class Mask
- * @extends {fabric.Image.filters.BlendImage}
+ * @extends {fabric.filters.BlendImage}
  * @ignore
  */
-class Mask extends fabric.Image.filters.BlendImage {
+class Mask extends fabric.filters.BlendImage {
   /**
    * Apply filter to canvas element
    * @param {Object} pipelineState - Canvas element to apply filter

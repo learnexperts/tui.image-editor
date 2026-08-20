@@ -1,19 +1,19 @@
 /**
  * @author NHN. FE Development Team <dl_javascript@nhn.com>
- * @fileoverview ColorFilter extending fabric.Image.filters.BaseFilter
+ * @fileoverview ColorFilter extending fabric.filters.BaseFilter
  */
-import { fabric } from 'fabric';
+import * as fabric from 'fabric';
 
 /**
  * ColorFilter object
  * @class ColorFilter
- * @extends {fabric.Image.filters.BaseFilter}
+ * @extends {fabric.filters.BaseFilter}
  * @ignore
  */
-class ColorFilter extends fabric.Image.filters.BaseFilter {
+class ColorFilter extends fabric.filters.BaseFilter {
   /**
    * Constructor
-   * @member fabric.Image.filters.ColorFilter.prototype
+   * @member fabric.filters.ColorFilter.prototype
    * @param {Object} [options] Options object
    * @param {Number} [options.color='#FFFFFF'] Value of color (0...255)
    * @param {Number} [options.threshold=45] Value of threshold (0...255)
@@ -102,6 +102,6 @@ class ColorFilter extends fabric.Image.filters.BaseFilter {
  * @param {String} type
  * @default
  */
-ColorFilter.prototype.type = 'ColorFilter';
+ColorFilter.type = 'ColorFilter';
 
 export default ColorFilter;

@@ -2,7 +2,7 @@
  * @author NHN. FE Development Team <dl_javascript@nhn.com>
  * @fileoverview Blur extending fabric.Image.filters.Convolute
  */
-import { fabric } from 'fabric';
+import * as fabric from 'fabric';
 
 const ARROW_ANGLE = 30;
 const CHEVRON_SIZE_RATIO = 2.7;
@@ -167,6 +167,6 @@ class ArrowLine extends fabric.Line {
  * @param {String} type
  * @default
  */
-ArrowLine.prototype.type = 'line';
+ArrowLine.type = 'line';
 
 export default ArrowLine;

@@ -1,24 +1,22 @@
 /**
  * @author NHN. FE Development Team <dl_javascript@nhn.com>
- * @fileoverview Sharpen extending fabric.Image.filters.Convolute
+ * @fileoverview Sharpen extending fabric.filters.Convolute
  */
-import { fabric } from 'fabric';
+import * as fabric from 'fabric';
 
 /**
  * Sharpen object
  * @class Sharpen
- * @extends {fabric.Image.filters.Convolute}
+ * @extends {fabric.filters.Convolute}
  * @ignore
  */
-class Sharpen extends fabric.Image.filters.Convolute {
+class Sharpen extends fabric.filters.Convolute {
   /**
    * constructor
    * @override
    */
   constructor() {
-    super();
-
-    this.matrix = [0, -1, 0, -1, 5, -1, 0, -1, 0];
+    super({ matrix: [0, -1, 0, -1, 5, -1, 0, -1, 0] });
   }
 }
 
@@ -27,6 +25,6 @@ class Sharpen extends fabric.Image.filters.Convolute {
  * @param {String} type
  * @default
  */
-Sharpen.prototype.type = 'Sharpen';
+Sharpen.type = 'Sharpen';
 
 export default Sharpen;

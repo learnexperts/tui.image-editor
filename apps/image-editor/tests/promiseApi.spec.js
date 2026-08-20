@@ -1,4 +1,4 @@
-import { fabric } from 'fabric';
+import * as fabric from 'fabric';
 import { stamp } from 'tui-code-snippet';
 import ImageEditor from '@/imageEditor';
 import { rejectMessages } from '@/consts';

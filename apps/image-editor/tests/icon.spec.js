@@ -1,4 +1,4 @@
-import { fabric } from 'fabric';
+import * as fabric from 'fabric';
 import Graphics from '@/graphics';
 import Icon from '@/component/icon';
 
@@ -36,7 +36,7 @@ describe('Icon', () => {
     });
 
     it('should increase when dragging to the right-down from the starting point', () => {
-      jest.spyOn(canvas, 'getPointer').mockReturnValue({ x: 500, y: 500 });
+      jest.spyOn(canvas, 'getScenePoint').mockReturnValue({ x: 500, y: 500 });
 
       icon._onFabricMouseMove(fEvent);
 
@@ -44,7 +44,7 @@ describe('Icon', () => {
     });
 
     it('should increase when dragging to the left-up from the starting point', () => {
-      jest.spyOn(canvas, 'getPointer').mockReturnValue({ x: 100, y: 100 });
+      jest.spyOn(canvas, 'getScenePoint').mockReturnValue({ x: 100, y: 100 });
 
       icon._onFabricMouseMove(fEvent);
 

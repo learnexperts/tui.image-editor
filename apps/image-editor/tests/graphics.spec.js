@@ -1,5 +1,5 @@
 import { stamp } from 'tui-code-snippet';
-import { fabric } from 'fabric';
+import * as fabric from 'fabric';
 import Graphics from '@/graphics';
 import { drawingModes, componentNames as components } from '@/consts';
 
@@ -62,7 +62,8 @@ describe('Graphics', () => {
   it('should deactivate all objects', () => {
     const triangle = new fabric.Triangle({ width: 20, height: 30 });
 
-    canvas.add(triangle).setActiveObject(triangle);
+    canvas.add(triangle);
+    canvas.setActiveObject(triangle);
     expect(canvas.getActiveObject()).not.toBeNull();
 
     graphics.deactivateAll();

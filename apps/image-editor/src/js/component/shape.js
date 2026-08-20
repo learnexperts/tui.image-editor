@@ -3,7 +3,7 @@
  * @fileoverview Shape component
  */
 import { extend } from 'tui-code-snippet';
-import { fabric } from 'fabric';
+import * as fabric from 'fabric';
 import Component from '@/interface/component';
 import resizeHelper from '@/helper/shapeResizeHelper';
 import {
@@ -231,7 +231,8 @@ export default class Shape extends Component {
 
       this._bindEventOnShape(shapeObj);
 
-      canvas.add(shapeObj).setActiveObject(shapeObj);
+      canvas.add(shapeObj);
+      canvas.setActiveObject(shapeObj);
 
       this._resetPositionFillFilter(shapeObj);
 

@@ -1,5 +1,5 @@
 import { stamp, hasStamp } from 'tui-code-snippet';
-import { fabric } from 'fabric';
+import * as fabric from 'fabric';
 import Graphics from '@/graphics';
 import Invoker from '@/invoker';
 import commandFactory from '@/factory/command';
@@ -134,7 +134,7 @@ describe('commandFactory', () => {
     let obj;
 
     beforeEach(() => {
-      canvas.getPointer = jest.fn();
+      canvas.getScenePoint = jest.fn();
       obj = new fabric.Rect({
         width: 10,
         height: 10,

@@ -1,4 +1,4 @@
-import { fabric } from 'fabric';
+import * as fabric from 'fabric';
 import {
   cloneObject,
   getImageFilterClass,
@@ -12,48 +12,56 @@ import {
 } from '@/helper/fabricCompatHelper';
 
 describe('fabricCompatHelper', () => {
-  it('loadImageFromURL should resolve with the loaded image and pass the options through', async () => {
+  it('loadImageFromURL should resolve with the loaded image and split the load options from the image options', async () => {
     const image = {};
-    jest.spyOn(fabric.Image, 'fromURL').mockImplementation((url, callback) => callback(image));
+    jest.spyOn(fabric.FabricImage, 'fromURL').mockResolvedValue(image);
 
-    await expect(loadImageFromURL('foo.png', { crossOrigin: 'Anonymous' })).resolves.toBe(image);
-    expect(fabric.Image.fromURL).toHaveBeenCalledWith('foo.png', expect.any(Function), {
-      crossOrigin: 'Anonymous',
-    });
+    await expect(
+      loadImageFromURL('foo.png', { crossOrigin: 'Anonymous', padding: 0 })
+    ).resolves.toBe(image);
+    expect(fabric.FabricImage.fromURL).toHaveBeenCalledWith(
+      'foo.png',
+      { crossOrigin: 'Anonymous', signal: undefined },
+      { padding: 0 }
+    );
   });
 
-  it('setCanvasBackgroundImage should resolve with the background image the canvas ended up with', async () => {
+  it('setCanvasBackgroundImage should assign an already-loaded image and render', async () => {
+    const backgroundImage = { set: jest.fn() };
+    const canvas = { backgroundImage: null, renderAll: jest.fn() };
+
+    await expect(setCanvasBackgroundImage(canvas, backgroundImage, { padding: 0 })).resolves.toBe(
+      backgroundImage
+    );
+    expect(backgroundImage.set).toHaveBeenCalledWith({ padding: 0 });
+    expect(canvas.renderAll).toHaveBeenCalled();
+  });
+
+  it('setCanvasBackgroundImage should load a url before assigning it', async () => {
     const backgroundImage = {};
-    const canvas = {
-      backgroundImage: null,
-      setBackgroundImage: jest.fn((img, callback) => {
-        canvas.backgroundImage = backgroundImage;
-        callback();
-      }),
-    };
+    const canvas = { backgroundImage: null, renderAll: jest.fn() };
+    jest.spyOn(fabric.FabricImage, 'fromURL').mockResolvedValue(backgroundImage);
 
     await expect(setCanvasBackgroundImage(canvas, 'foo.png', { padding: 0 })).resolves.toBe(
       backgroundImage
     );
-    expect(canvas.setBackgroundImage).toHaveBeenCalledWith('foo.png', expect.any(Function), {
-      padding: 0,
-    });
+    expect(canvas.backgroundImage).toBe(backgroundImage);
   });
 
-  it('cloneObject should turn the callback-style clone into a promise', async () => {
+  it('cloneObject should return the promise fabric hands back', async () => {
     const clone = {};
-    const object = { clone: jest.fn((callback) => callback(clone)) };
+    const object = { clone: jest.fn().mockResolvedValue(clone) };
 
     await expect(cloneObject(object)).resolves.toBe(clone);
   });
 
   it('getScenePointer should return the pointer in canvas coordinates', () => {
     const pointer = { x: 1, y: 2 };
-    const canvas = { getPointer: jest.fn().mockReturnValue(pointer) };
+    const canvas = { getScenePoint: jest.fn().mockReturnValue(pointer) };
     const event = {};
 
     expect(getScenePointer(canvas, event)).toBe(pointer);
-    expect(canvas.getPointer).toHaveBeenCalledWith(event);
+    expect(canvas.getScenePoint).toHaveBeenCalledWith(event);
   });
 
   it('rotatePointAround should rotate a point about an origin', () => {
@@ -73,16 +81,15 @@ describe('fabricCompatHelper', () => {
     registerImageFilterClass('LexBotDummyFilter', Dummy);
 
     expect(getImageFilterClass('LexBotDummyFilter')).toBe(Dummy);
+    expect(getImageFilterClass('Convolute')).toBe(fabric.filters.Convolute);
     expect(getImageFilterClass('NoSuchFilter')).toBeUndefined();
-
-    delete fabric.Image.filters.LexBotDummyFilter;
   });
 
   it('setGlFilteringEnabled and setObjectCachingDefault should reach fabric', () => {
     setGlFilteringEnabled(false);
     setObjectCachingDefault(false);
 
-    expect(fabric.enableGLFiltering).toBe(false);
-    expect(fabric.Object.prototype.objectCaching).toBe(false);
+    expect(fabric.config.enableGLFiltering).toBe(false);
+    expect(new fabric.Rect({}).objectCaching).toBe(false);
   });
 });
