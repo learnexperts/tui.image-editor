@@ -3,7 +3,6 @@
  * @fileoverview Image crop module (start cropping, end cropping)
  */
 import snippet from 'tui-code-snippet';
-import { fabric } from 'fabric';
 import Component from '@/interface/component';
 import Cropzone from '@/extension/cropzone';
 import { keyCodes, componentNames, CROPZONE_DEFAULT_OPTIONS } from '@/consts';
@@ -109,8 +108,8 @@ class Cropper extends Component {
     canvas.selection = false;
     canvas.defaultCursor = 'crosshair';
 
-    fabric.util.addListener(document, 'keydown', this._listeners.keydown);
-    fabric.util.addListener(document, 'keyup', this._listeners.keyup);
+    document.addEventListener('keydown', this._listeners.keydown);
+    document.addEventListener('keyup', this._listeners.keyup);
   }
 
   /**
@@ -133,8 +132,8 @@ class Cropper extends Component {
 
     this._cropzone = null;
 
-    fabric.util.removeListener(document, 'keydown', this._listeners.keydown);
-    fabric.util.removeListener(document, 'keyup', this._listeners.keyup);
+    document.removeEventListener('keydown', this._listeners.keydown);
+    document.removeEventListener('keyup', this._listeners.keyup);
   }
 
   /**

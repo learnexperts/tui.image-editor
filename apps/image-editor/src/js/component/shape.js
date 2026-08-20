@@ -158,8 +158,8 @@ export default class Shape extends Component {
       'mouse:down': this._handlers.mousedown,
     });
 
-    fabric.util.addListener(document, 'keydown', this._handlers.keydown);
-    fabric.util.addListener(document, 'keyup', this._handlers.keyup);
+    document.addEventListener('keydown', this._handlers.keydown);
+    document.addEventListener('keyup', this._handlers.keyup);
   }
 
   /**
@@ -179,8 +179,8 @@ export default class Shape extends Component {
       'mouse:down': this._handlers.mousedown,
     });
 
-    fabric.util.removeListener(document, 'keydown', this._handlers.keydown);
-    fabric.util.removeListener(document, 'keyup', this._handlers.keyup);
+    document.removeEventListener('keydown', this._handlers.keydown);
+    document.removeEventListener('keyup', this._handlers.keyup);
   }
 
   /**

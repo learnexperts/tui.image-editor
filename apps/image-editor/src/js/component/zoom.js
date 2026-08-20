@@ -135,16 +135,16 @@ class Zoom extends Component {
    * Attach zoom keyboard events
    */
   attachKeyboardZoomEvents() {
-    fabric.util.addListener(document, KEY_DOWN, this._listeners.keydown);
-    fabric.util.addListener(document, KEY_UP, this._listeners.keyup);
+    document.addEventListener(KEY_DOWN, this._listeners.keydown);
+    document.addEventListener(KEY_UP, this._listeners.keyup);
   }
 
   /**
    * Detach zoom keyboard events
    */
   detachKeyboardZoomEvents() {
-    fabric.util.removeListener(document, KEY_DOWN, this._listeners.keydown);
-    fabric.util.removeListener(document, KEY_UP, this._listeners.keyup);
+    document.removeEventListener(KEY_DOWN, this._listeners.keydown);
+    document.removeEventListener(KEY_UP, this._listeners.keyup);
   }
 
   /**

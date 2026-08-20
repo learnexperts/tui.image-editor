@@ -99,8 +99,8 @@ const Cropzone = fabric.util.createClass(
         moving: this._onMoving.bind(this),
         scaling: this._onScaling.bind(this),
       });
-      fabric.util.addListener(document, 'keydown', this._onKeyDown.bind(this));
-      fabric.util.addListener(document, 'keyup', this._onKeyUp.bind(this));
+      document.addEventListener('keydown', this._onKeyDown.bind(this));
+      document.addEventListener('keyup', this._onKeyUp.bind(this));
     },
     _renderCropzone(ctx) {
       const cropzoneDashLineWidth = 7;
