@@ -150,7 +150,6 @@ class Text extends Component {
       'selection:created': this._listeners.select,
       'selection:updated': this._listeners.select,
       'before:selection:cleared': this._listeners.selectClear,
-      'object:selected': this._listeners.select,
       'object:scaling': this._listeners.scaling,
       'text:changed': this._listeners.textChanged,
     });

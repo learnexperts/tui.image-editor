@@ -1233,7 +1233,7 @@ class Graphics {
   }
 
   /**
-   * "object:selected" canvas event handler
+   * "selection:updated" canvas event handler
    * @param {{target: fabric.Object, e: MouseEvent}} fEvent - Fabric event
    * @private
    */
