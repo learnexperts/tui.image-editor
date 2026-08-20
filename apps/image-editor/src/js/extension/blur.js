@@ -10,24 +10,23 @@ import { fabric } from 'fabric';
  * @extends {fabric.Image.filters.Convolute}
  * @ignore
  */
-const Blur = fabric.util.createClass(
-  fabric.Image.filters.Convolute,
-  /** @lends Convolute.prototype */ {
-    /**
-     * Filter type
-     * @param {String} type
-     * @default
-     */
-    type: 'Blur',
+class Blur extends fabric.Image.filters.Convolute {
+  /**
+   * constructor
+   * @override
+   */
+  constructor() {
+    super();
 
-    /**
-     * constructor
-     * @override
-     */
-    initialize() {
-      this.matrix = [1 / 9, 1 / 9, 1 / 9, 1 / 9, 1 / 9, 1 / 9, 1 / 9, 1 / 9, 1 / 9];
-    },
+    this.matrix = [1 / 9, 1 / 9, 1 / 9, 1 / 9, 1 / 9, 1 / 9, 1 / 9, 1 / 9, 1 / 9];
   }
-);
+}
+
+/**
+ * Filter type
+ * @param {String} type
+ * @default
+ */
+Blur.prototype.type = 'Blur';
 
 export default Blur;

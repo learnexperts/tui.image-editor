@@ -10,24 +10,23 @@ import { fabric } from 'fabric';
  * @extends {fabric.Image.filters.Convolute}
  * @ignore
  */
-const Sharpen = fabric.util.createClass(
-  fabric.Image.filters.Convolute,
-  /** @lends Convolute.prototype */ {
-    /**
-     * Filter type
-     * @param {String} type
-     * @default
-     */
-    type: 'Sharpen',
+class Sharpen extends fabric.Image.filters.Convolute {
+  /**
+   * constructor
+   * @override
+   */
+  constructor() {
+    super();
 
-    /**
-     * constructor
-     * @override
-     */
-    initialize() {
-      this.matrix = [0, -1, 0, -1, 5, -1, 0, -1, 0];
-    },
+    this.matrix = [0, -1, 0, -1, 5, -1, 0, -1, 0];
   }
-);
+}
+
+/**
+ * Filter type
+ * @param {String} type
+ * @default
+ */
+Sharpen.prototype.type = 'Sharpen';
 
 export default Sharpen;
