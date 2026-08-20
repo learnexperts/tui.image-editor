@@ -3,7 +3,6 @@
  * @fileoverview Image-editor application class
  */
 import snippet from 'tui-code-snippet';
-import { fabric } from 'fabric';
 import Invoker from '@/invoker';
 import UI from '@/ui';
 import action from '@/action';
@@ -18,6 +17,7 @@ import {
   rejectMessages,
   OBJ_TYPE,
 } from '@/consts';
+import { setGlFilteringEnabled } from '@/helper/fabricCompatHelper';
 
 const { isUndefined, forEach, CustomEvents } = snippet;
 
@@ -247,7 +247,7 @@ class ImageEditor {
       this.setReAction();
       this._attachColorPickerInputBoxEvents();
     }
-    fabric.enableGLFiltering = false;
+    setGlFilteringEnabled(false);
   }
 
   _attachColorPickerInputBoxEvents() {

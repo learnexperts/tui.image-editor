@@ -6,6 +6,7 @@ import snippet from 'tui-code-snippet';
 import { fabric } from 'fabric';
 import Component from '@/interface/component';
 import { componentNames, eventNames as events, fObjectOptions } from '@/consts';
+import { getScenePointer } from '@/helper/fabricCompatHelper';
 
 const defaultStyles = {
   fill: '#000000',
@@ -523,7 +524,7 @@ class Text extends Component {
   _fireAddText(fEvent) {
     const obj = fEvent.target;
     const e = fEvent.e || {};
-    const originPointer = this.getCanvas().getPointer(e);
+    const originPointer = getScenePointer(this.getCanvas(), e);
 
     if (!obj) {
       this.fire(events.ADD_TEXT, {

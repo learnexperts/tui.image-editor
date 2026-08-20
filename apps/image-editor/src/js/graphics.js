@@ -36,9 +36,22 @@ import {
 } from '@/consts';
 import Resize from '@/component/resize';
 import ResizeDrawingMode from '@/drawingMode/resize';
+import {
+  cloneObject,
+  getScenePointer,
+  loadImageFromURL,
+  setObjectCachingDefault,
+} from '@/helper/fabricCompatHelper';
 
-const { extend, stamp, isArray, isString, forEachArray, forEachOwnProperties, CustomEvents } =
-  snippet;
+const {
+  extend,
+  stamp,
+  isArray,
+  isString,
+  forEachArray,
+  forEachOwnProperties,
+  CustomEvents,
+} = snippet;
 const DEFAULT_CSS_MAX_WIDTH = 1000;
 const DEFAULT_CSS_MAX_HEIGHT = 800;
 const EXTRA_PX_FOR_PASTE = 10;
@@ -679,17 +692,10 @@ class Graphics {
   addImageObject(imgUrl) {
     const callback = this._callbackAfterLoadingImageObject.bind(this);
 
-    return new Promise((resolve) => {
-      fabric.Image.fromURL(
-        imgUrl,
-        (image) => {
-          callback(image);
-          resolve(this.createObjectProperties(image));
-        },
-        {
-          crossOrigin: 'Anonymous',
-        }
-      );
+    return loadImageFromURL(imgUrl, { crossOrigin: 'Anonymous' }).then((image) => {
+      callback(image);
+
+      return this.createObjectProperties(image);
     });
   }
 
@@ -953,7 +959,7 @@ class Graphics {
    * @private
    */
   _setObjectCachingToFalse() {
-    fabric.Object.prototype.objectCaching = false;
+    setObjectCachingDefault(false);
   }
 
   /**
@@ -1110,7 +1116,7 @@ class Graphics {
    */
   _onMouseDown(fEvent) {
     const { e: event, target } = fEvent;
-    const originPointer = this._canvas.getPointer(event);
+    const originPointer = getScenePointer(this._canvas, event);
 
     if (target) {
       const { type } = target;
@@ -1484,15 +1490,13 @@ class Graphics {
    * @private
    */
   _copyFabricObject(targetObject) {
-    return new Promise((resolve) => {
-      targetObject.clone((cloned) => {
-        const shapeComp = this.getComponent(components.SHAPE);
-        if (isShape(cloned)) {
-          shapeComp.processForCopiedObject(cloned, targetObject);
-        }
+    return cloneObject(targetObject).then((cloned) => {
+      const shapeComp = this.getComponent(components.SHAPE);
+      if (isShape(cloned)) {
+        shapeComp.processForCopiedObject(cloned, targetObject);
+      }
 
-        resolve(cloned);
-      });
+      return cloned;
     });
   }
 

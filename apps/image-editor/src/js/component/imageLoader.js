@@ -4,6 +4,7 @@
  */
 import Component from '@/interface/component';
 import { componentNames, rejectMessages } from '@/consts';
+import { setCanvasBackgroundImage } from '@/helper/fabricCompatHelper';
 
 const imageOption = {
   padding: 0,
@@ -65,22 +66,12 @@ class ImageLoader extends Component {
       return Promise.reject(rejectMessages.loadImage);
     }
 
-    return new Promise((resolve, reject) => {
-      const canvas = this.getCanvas();
+    return setCanvasBackgroundImage(this.getCanvas(), img, imageOption).then((oImage) => {
+      if (!oImage || !oImage.getElement()) {
+        throw rejectMessages.loadingImageFailed;
+      }
 
-      canvas.setBackgroundImage(
-        img,
-        () => {
-          const oImage = canvas.backgroundImage;
-
-          if (oImage && oImage.getElement()) {
-            resolve(oImage);
-          } else {
-            reject(rejectMessages.loadingImageFailed);
-          }
-        },
-        imageOption
-      );
+      return oImage;
     });
   }
 }

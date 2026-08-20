@@ -30,6 +30,7 @@ import {
   SHAPE_DEFAULT_OPTIONS,
   SHAPE_FILL_TYPE,
 } from '@/consts';
+import { getScenePointer } from '@/helper/fabricCompatHelper';
 
 const SHAPE_INIT_OPTIONS = extend(
   {
@@ -410,7 +411,7 @@ export default class Shape extends Component {
         self._resetPositionFillFilter(this);
       },
       scaling(fEvent) {
-        const pointer = canvas.getPointer(fEvent.e);
+        const pointer = getScenePointer(canvas, fEvent.e);
         const currentObj = self._shapeObj;
 
         canvas.setCursor('crosshair');
@@ -434,7 +435,7 @@ export default class Shape extends Component {
 
     if (!this._isSelected && !this._shapeObj) {
       const canvas = this.getCanvas();
-      this._startPoint = canvas.getPointer(fEvent.e);
+      this._startPoint = getScenePointer(canvas, fEvent.e);
 
       canvas.on({
         'mouse:move': this._handlers.mousemove,
@@ -450,7 +451,7 @@ export default class Shape extends Component {
    */
   _onFabricMouseMove(fEvent) {
     const canvas = this.getCanvas();
-    const pointer = canvas.getPointer(fEvent.e);
+    const pointer = getScenePointer(canvas, fEvent.e);
     const startPointX = this._startPoint.x;
     const startPointY = this._startPoint.y;
     const width = startPointX - pointer.x;

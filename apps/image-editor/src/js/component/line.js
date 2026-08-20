@@ -7,6 +7,7 @@ import { fabric } from 'fabric';
 import Component from '@/interface/component';
 import ArrowLine from '@/extension/arrowLine';
 import { eventNames, componentNames, fObjectOptions } from '@/consts';
+import { getScenePointer } from '@/helper/fabricCompatHelper';
 
 /**
  * Line
@@ -126,7 +127,7 @@ class Line extends Component {
    */
   _onFabricMouseDown(fEvent) {
     const canvas = this.getCanvas();
-    const { x, y } = canvas.getPointer(fEvent.e);
+    const { x, y } = getScenePointer(canvas, fEvent.e);
     const points = [x, y, x, y];
 
     this._line = new ArrowLine(points, {
@@ -155,7 +156,7 @@ class Line extends Component {
    */
   _onFabricMouseMove(fEvent) {
     const canvas = this.getCanvas();
-    const pointer = canvas.getPointer(fEvent.e);
+    const pointer = getScenePointer(canvas, fEvent.e);
 
     this._line.set({
       x2: pointer.x,

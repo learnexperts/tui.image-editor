@@ -6,6 +6,7 @@ import snippet from 'tui-code-snippet';
 import { fabric } from 'fabric';
 import { clamp } from '@/util';
 import { eventNames as events, keyCodes } from '@/consts';
+import { getScenePointer } from '@/helper/fabricCompatHelper';
 
 const CORNER_TYPE_TOP_LEFT = 'tl';
 const CORNER_TYPE_TOP_RIGHT = 'tr';
@@ -348,7 +349,7 @@ class Cropzone extends fabric.Rect {
    */
   _onScaling(fEvent) {
     const selectedCorner = fEvent.transform.corner;
-    const pointer = this.canvas.getPointer(fEvent.e);
+    const pointer = getScenePointer(this.canvas, fEvent.e);
     const settings = this._calcScalingSizeFromPointer(pointer, selectedCorner);
 
     // On scaling cropzone,

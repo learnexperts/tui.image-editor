@@ -6,6 +6,7 @@ import { fabric } from 'fabric';
 import { forEach, map, extend } from 'tui-code-snippet';
 import resizeHelper from '@/helper/shapeResizeHelper';
 import { capitalizeString, flipObject, setCustomProperty, getCustomProperty } from '@/util';
+import { getImageFilterClass } from '@/helper/fabricCompatHelper';
 
 const FILTER_OPTION_MAP = {
   pixelate: 'blocksize',
@@ -519,8 +520,12 @@ function getShapeEdgePoint(shapeObj) {
  * @returns {Object} Rotated shape dimension
  */
 function getRotatedDimension(shapeObj) {
-  const [{ x: ax, y: ay }, { x: bx, y: by }, { x: cx, y: cy }, { x: dx, y: dy }] =
-    getShapeEdgePoint(shapeObj);
+  const [
+    { x: ax, y: ay },
+    { x: bx, y: by },
+    { x: cx, y: cy },
+    { x: dx, y: dy },
+  ] = getShapeEdgePoint(shapeObj);
 
   const left = Math.min(ax, bx, cx, dx);
   const top = Math.min(ay, by, cy, dy);
@@ -550,7 +555,8 @@ function makeFillImage(copiedCanvasElement, currentCanvasImageAngle, filterOptio
 
   forEach(extend({}, ...filterOption), (value, key) => {
     const fabricFilterClassName = capitalizeString(key);
-    const filter = new fabric.Image.filters[fabricFilterClassName]({
+    const ImageFilter = getImageFilterClass(fabricFilterClassName);
+    const filter = new ImageFilter({
       [FILTER_OPTION_MAP[key]]: value,
     });
     fillImage.filters.push(filter);

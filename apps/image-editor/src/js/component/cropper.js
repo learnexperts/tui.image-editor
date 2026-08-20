@@ -7,6 +7,7 @@ import Component from '@/interface/component';
 import Cropzone from '@/extension/cropzone';
 import { keyCodes, componentNames, CROPZONE_DEFAULT_OPTIONS } from '@/consts';
 import { clamp, fixFloatingPoint } from '@/util';
+import { getScenePointer } from '@/helper/fabricCompatHelper';
 
 const MOUSE_MOVE_THRESHOLD = 10;
 const DEFAULT_OPTION = {
@@ -159,7 +160,7 @@ class Cropper extends Component {
     }
 
     canvas.selection = false;
-    const coord = canvas.getPointer(fEvent.e);
+    const coord = getScenePointer(canvas, fEvent.e);
 
     this._startX = coord.x;
     this._startY = coord.y;
@@ -177,7 +178,7 @@ class Cropper extends Component {
    */
   _onFabricMouseMove(fEvent) {
     const canvas = this.getCanvas();
-    const pointer = canvas.getPointer(fEvent.e);
+    const pointer = getScenePointer(canvas, fEvent.e);
     const { x, y } = pointer;
     const cropzone = this._cropzone;
 

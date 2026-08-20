@@ -3,20 +3,18 @@
  * @fileoverview Add filter module
  */
 import { isUndefined, extend, forEach, filter } from 'tui-code-snippet';
-import { fabric } from 'fabric';
 import Component from '@/interface/component';
 import { rejectMessages, componentNames } from '@/consts';
 import Mask from '@/extension/mask';
 import Sharpen from '@/extension/sharpen';
 import Emboss from '@/extension/emboss';
 import ColorFilter from '@/extension/colorFilter';
+import { getImageFilterClass, registerImageFilterClass } from '@/helper/fabricCompatHelper';
 
-const { filters } = fabric.Image;
-
-filters.Mask = Mask;
-filters.Sharpen = Sharpen;
-filters.Emboss = Emboss;
-filters.ColorFilter = ColorFilter;
+registerImageFilterClass('Mask', Mask);
+registerImageFilterClass('Sharpen', Sharpen);
+registerImageFilterClass('Emboss', Emboss);
+registerImageFilterClass('ColorFilter', ColorFilter);
 
 /**
  * Filter
@@ -168,7 +166,7 @@ class Filter extends Component {
     let filterObj;
     // capitalize first letter for matching with fabric image filter name
     const fabricType = this._getFabricFilterType(type);
-    const ImageFilter = fabric.Image.filters[fabricType];
+    const ImageFilter = getImageFilterClass(fabricType);
     if (ImageFilter) {
       filterObj = new ImageFilter(options);
       filterObj.options = options;

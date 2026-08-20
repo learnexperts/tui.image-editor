@@ -5,6 +5,7 @@
 import { fabric } from 'fabric';
 import Component from '@/interface/component';
 import { componentNames } from '@/consts';
+import { rotatePointAround } from '@/helper/fabricCompatHelper';
 
 /**
  * Image Rotation component
@@ -68,7 +69,7 @@ class Rotation extends Component {
     canvas.forEachObject((obj) => {
       const objCenter = obj.getCenterPoint();
       const radian = fabric.util.degreesToRadians(angleDiff);
-      const newObjCenter = fabric.util.rotatePoint(objCenter, oldImageCenter, radian);
+      const newObjCenter = rotatePointAround(objCenter, oldImageCenter, radian);
 
       obj.set({
         left: newObjCenter.x - centerDiff.x,
